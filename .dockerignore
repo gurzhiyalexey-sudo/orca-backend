@@ -1,0 +1,7 @@
+vendor
+.git
+.env
+storage/*.key
+storage/app/public/recipes/*
+!storage/app/public/recipes/.gitkeep
+
