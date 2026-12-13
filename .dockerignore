@@ -1,7 +1,10 @@
 vendor
 .git
 .env
-storage/*.key
+node_modules
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*.php
+bootstrap/cache/*.php
 storage/app/public/recipes/*
-!storage/app/public/recipes/.gitkeep
-

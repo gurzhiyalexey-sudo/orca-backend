@@ -1,0 +1,8 @@
+# Для хостингов, где корень сайта нельзя направить на папку public/.
+# Все запросы переадресуются в public/, а файлы проекта (.env, vendor, storage)
+# остаются недоступны снаружи. Если корень сайта уже указывает на public/,
+# этот файл не используется.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

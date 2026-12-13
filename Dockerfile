@@ -32,8 +32,8 @@ WORKDIR /var/www/html
 # Copy application files
 COPY . .
 
-# Run composer install or update
-RUN if [ -f composer.lock ]; then composer install --no-interaction --prefer-dist --optimize-autoloader; else composer update --no-interaction --prefer-dist; fi
+# Install PHP dependencies strictly from composer.lock
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader
 
 # Entrypoint setup
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
