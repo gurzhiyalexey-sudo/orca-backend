@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Приватные файлы наружу не отдаём: иначе этот маршрут занимает /storage/*
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -43,6 +44,11 @@ return [
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
+            // Если веб-сервер не отдаёт файлы по ссылке public/storage
+            // (на Plesk ссылка, созданная от root, не работает),
+            // /storage/* отдаёт сам Laravel. Когда ссылка работает, файлы
+            // по-прежнему отдаёт веб-сервер напрямую.
+            'serve' => true,
             'throw' => false,
             'report' => false,
         ],
